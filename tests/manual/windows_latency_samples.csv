@@ -1,0 +1,121 @@
+run,prepare,operation,sample,ms
+1,0,worker start,1,661.16
+1,0,warm worker,1,2.55
+1,0,warm worker,2,1.32
+1,0,warm worker,3,1.26
+1,0,first app read,1,9497.91
+1,0,first image,1,2413.47
+1,0,warm tree,1,579.47
+1,0,warm tree,2,485.66
+1,0,warm tree,3,484.41
+1,0,warm image,1,222.91
+1,0,warm image,2,229.05
+1,0,warm image,3,205.98
+2,1,worker start,1,591.15
+2,1,warm worker,1,1.65
+2,1,warm worker,2,1.2
+2,1,warm worker,3,1.23
+2,1,first app read,1,3257.34
+2,1,first image,1,261.42
+2,1,warm tree,1,464.31
+2,1,warm tree,2,513.29
+2,1,warm tree,3,491.22
+2,1,warm image,1,230.01
+2,1,warm image,2,243.08
+2,1,warm image,3,210.86
+3,1,worker start,1,636.93
+3,1,warm worker,1,4.09
+3,1,warm worker,2,1.43
+3,1,warm worker,3,1.6
+3,1,first app read,1,3363.21
+3,1,first image,1,267.55
+3,1,warm tree,1,509.75
+3,1,warm tree,2,507.86
+3,1,warm tree,3,492.47
+3,1,warm image,1,218.28
+3,1,warm image,2,233.04
+3,1,warm image,3,245.95
+4,0,worker start,1,693.79
+4,0,warm worker,1,2.47
+4,0,warm worker,2,1.25
+4,0,warm worker,3,1.2
+4,0,first app read,1,3223.15
+4,0,first image,1,428.81
+4,0,warm tree,1,475.7
+4,0,warm tree,2,580.44
+4,0,warm tree,3,519.8
+4,0,warm image,1,209.66
+4,0,warm image,2,216.52
+4,0,warm image,3,261.09
+5,0,worker start,1,642.45
+5,0,warm worker,1,3.1
+5,0,warm worker,2,1.26
+5,0,warm worker,3,1.16
+5,0,first app read,1,3235.38
+5,0,first image,1,407.42
+5,0,warm tree,1,482.3
+5,0,warm tree,2,585.1
+5,0,warm tree,3,636.24
+5,0,warm image,1,210.92
+5,0,warm image,2,217.8
+5,0,warm image,3,250.69
+6,1,worker start,1,605.49
+6,1,warm worker,1,3.62
+6,1,warm worker,2,1.33
+6,1,warm worker,3,1.2
+6,1,first app read,1,3386.88
+6,1,first image,1,269.13
+6,1,warm tree,1,520.34
+6,1,warm tree,2,530.18
+6,1,warm tree,3,456.33
+6,1,warm image,1,202.72
+6,1,warm image,2,221.3
+6,1,warm image,3,218.19
+7,1,worker start,1,637.01
+7,1,warm worker,1,3.82
+7,1,warm worker,2,1.23
+7,1,warm worker,3,1.3
+7,1,first app read,1,3271.54
+7,1,first image,1,256.3
+7,1,warm tree,1,688.29
+7,1,warm tree,2,537.61
+7,1,warm tree,3,466.48
+7,1,warm image,1,220.58
+7,1,warm image,2,227.29
+7,1,warm image,3,213.44
+8,0,worker start,1,626.47
+8,0,warm worker,1,3.61
+8,0,warm worker,2,0.99
+8,0,warm worker,3,0.96
+8,0,first app read,1,3362.42
+8,0,first image,1,429.61
+8,0,warm tree,1,472.94
+8,0,warm tree,2,495.16
+8,0,warm tree,3,519.33
+8,0,warm image,1,228.93
+8,0,warm image,2,229.53
+8,0,warm image,3,231.59
+9,0,worker start,1,611.77
+9,0,warm worker,1,4.05
+9,0,warm worker,2,1.18
+9,0,warm worker,3,1.12
+9,0,first app read,1,3200.43
+9,0,first image,1,523.32
+9,0,warm tree,1,535.75
+9,0,warm tree,2,560.86
+9,0,warm tree,3,547.47
+9,0,warm image,1,219.48
+9,0,warm image,2,205.06
+9,0,warm image,3,216.24
+10,1,worker start,1,623.51
+10,1,warm worker,1,2.55
+10,1,warm worker,2,1.26
+10,1,warm worker,3,1.19
+10,1,first app read,1,3288.46
+10,1,first image,1,334.96
+10,1,warm tree,1,459.5
+10,1,warm tree,2,492.04
+10,1,warm tree,3,457.13
+10,1,warm image,1,221.15
+10,1,warm image,2,221.81
+10,1,warm image,3,220.47

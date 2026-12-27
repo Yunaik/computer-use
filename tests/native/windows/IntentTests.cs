@@ -1610,6 +1610,7 @@ namespace ComputerUse.Windows
 
         static void RunTests()
         {
+            CaptureWorkerTests.Run();
             CheckInputReserve();
             var unknown = NativeObservationScope.Unknown("UIA parent unavailable at observation");
             var known = new NativeObservationScope(NativeOwnershipState.Confirmed, "live handle");
