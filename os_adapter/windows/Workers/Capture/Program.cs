@@ -353,6 +353,17 @@ namespace ComputerUse.Windows
             }
         }
 
+        // The graphics device and the picture encoder, without a picture of any window.
+        static System.Collections.Generic.Dictionary<string, object> Prepare()
+        {
+            SharedDevice();
+            WindowsRuntimeMarshal.GetActivationFactory(typeof(GraphicsCaptureItem));
+            using (var blank = new Bitmap(1, 1))
+            using (var stream = new MemoryStream())
+                blank.Save(stream, ImageFormat.Png);
+            return Wire.Obj("ready", true);
+        }
+
         [MTAThread]
         static int Main(string[] args)
         {
@@ -370,7 +381,7 @@ namespace ComputerUse.Windows
                     {
                         var parameters = Wire.Object(Wire.Serializer().DeserializeObject(line));
                         id = (long)Wire.Num(parameters, "id", 1, 9007199254740991, true);
-                        var output = Wire.Object(Capture(parameters));
+                        var output = Equals(parameters["route"], "prepare") ? Prepare() : Wire.Object(Capture(parameters));
                         output["id"] = id;
                         Console.WriteLine(Wire.Json(output));
                         Console.Out.Flush();

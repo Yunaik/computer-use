@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Threading;
 
 namespace ComputerUse.Windows
 {
@@ -13,12 +14,60 @@ namespace ComputerUse.Windows
         readonly Func<INativeWorkerProcess> create;
         INativeWorkerProcess worker;
         long sequence;
-        bool retired, disposed;
+        bool retired, disposed, preparing;
+
 
         internal NativeCaptureWorker(Func<INativeWorkerProcess> create) { this.create = create; }
 
+        // Starts the helper before the first picture is asked for: its start and graphics device can take
+        // longer than one picture may. Nothing is captured. Without it the first picture starts the helper.
+        internal void Prepare()
+        {
+            ThreadPool.QueueUserWorkItem(_ =>
+            {
+                lock (gate)
+                {
+                    if (disposed || retired || worker != null)
+                        return;
+                    try
+                    {
+                        worker = create();
+                        worker.Send(Wire.Obj("id", ++sequence, "route", "prepare"));
+                        preparing = true;
+                    }
+                    catch (Exception)
+                    {
+                        // This callback has no request to report to. Keep cleanup failures
+                        // from escaping the pool thread or permitting an unconfirmed restart.
+                        try { Discard(); }
+                        catch (Exception) { retired = true; }
+                    }
+                }
+            });
+        }
+
+        void AwaitPrepared(Request request, double until)
+        {
+            while (preparing && Wire.Now < until)
+            {
+                request.Check();
+                string line = worker.Poll((int)Math.Ceiling(Math.Min(20, Math.Max(0, until - Wire.Now))));
+                if (line == null)
+                    continue;
+                var reply = Wire.Object(Wire.Serializer().DeserializeObject(line));
+                if (!reply.ContainsKey("id") || Convert.ToInt64(reply["id"]) != sequence ||
+                    !reply.ContainsKey("ready") || !Equals(reply["ready"], true) || reply.ContainsKey("error"))
+                    throw new Failure("observation_unavailable", "capture helper preparation failed");
+                preparing = false;
+                request.Check();
+            }
+            if (preparing)
+                throw new Failure("observation_unavailable", "capture helper did not start");
+        }
+
         void Discard()
         {
+            preparing = false;
             var previous = worker;
             worker = null;
             if (previous == null)
@@ -42,6 +91,7 @@ namespace ComputerUse.Windows
                 try
                 {
                     double deadline = Math.Min(request.Deadline, Wire.Now + budgetMs);
+                    AwaitPrepared(request, deadline);
                     if (worker == null)
                         worker = create();
                     var message = new Dictionary<string, object>(parameters);

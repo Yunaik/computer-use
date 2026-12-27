@@ -24,6 +24,8 @@ namespace ComputerUse.Windows
             this.store = store;
             desktopScope = session + ":desktop";
             this.captures = captures;
+            if (System.Environment.GetEnvironmentVariable("COMPUTER_USE_WINDOWS_PREPARE_CAPTURE") == "1")
+                worker.Prepare();
         }
 
         static void Check(Request r)
